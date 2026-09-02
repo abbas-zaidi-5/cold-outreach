@@ -1,22 +1,23 @@
 """
-Fetches contacts from Apollo's /mixed_people/search endpoint.
-All responses are cached to cache/apollo/ — re-runs never hit the API again
-for the same search parameters.
+Fetches contacts from Apollo's /mixed_people/api_search endpoint, then enriches
+each candidate to reveal email addresses via /people/match.
 
-Pass --fixture to use the bundled sample data (no API call at all).
-Pass --offline to enforce cache-only mode and fail loudly on any miss.
+Search results are cached to cache/apollo/{page_key}.json.
+Enrichment results are cached to cache/apollo/enrich/{person_id}.json.
+Re-runs never spend credits or hit the API again for the same search + contacts.
+
+Pass use_fixture=True to skip all API calls and use bundled sample data.
 """
 import json
 import time
-from pathlib import Path
 
 import requests
 
-import config
-from cache_store import apollo_page_key, cached_call
-from models import Company, Contact
+from app import config
+from app.core.cache import apollo_page_key, cached_call
+from app.models.domain import Company, Contact
 
-BASE_URL = "https://api.apollo.io/v1"
+BASE_URL = "https://api.apollo.io/api/v1"
 
 DEFAULT_TITLES = [
     "CEO", "Chief Executive Officer", "Co-Founder", "Founder",
@@ -41,6 +42,35 @@ def _build_body(titles, locations, employee_ranges, industries, per_page):
     if industries:
         body["q_keywords"] = " OR ".join(industries)
     return body
+
+
+def _enrich_person(person_id: str, headers: dict) -> dict | None:
+    """Fetch full contact details (including email) for an Apollo person ID.
+
+    Results are cached to cache/apollo/enrich/{id}.json so credits are only
+    spent once per unique contact.
+    """
+    cache_path = config.CACHE_DIR / "apollo" / "enrich" / f"{person_id}.json"
+    if cache_path.exists():
+        return json.loads(cache_path.read_text())
+
+    # Rate-limit only on live API calls
+    time.sleep(0.2)
+
+    resp = requests.post(
+        f"{BASE_URL}/people/match",
+        json={"id": person_id},
+        headers=headers,
+        timeout=30,
+    )
+    if not resp.ok:
+        return None
+
+    person = resp.json().get("person")
+    if person:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(person))
+    return person
 
 
 def _extract(people: list[dict]) -> tuple[list[Contact], dict[str, Company]]:
@@ -116,7 +146,7 @@ def fetch_contacts(
 
     headers = {
         "Content-Type": "application/json",
-        "X-Api-Key": config.APOLLO_API_KEY,
+        "x-api-key": config.APOLLO_API_KEY,
     }
     body = _build_body(
         titles or DEFAULT_TITLES,
@@ -137,12 +167,17 @@ def fetch_contacts(
         def _fetch(p=page):
             body["page"] = p
             resp = requests.post(
-                f"{BASE_URL}/mixed_people/search",
+                f"{BASE_URL}/mixed_people/api_search",
                 json=body,
                 headers=headers,
                 timeout=30,
             )
-            resp.raise_for_status()
+            if not resp.ok:
+                try:
+                    detail = resp.json()
+                except Exception:
+                    detail = resp.text
+                raise RuntimeError(f"Apollo API error {resp.status_code}: {detail}")
             return resp.json()
 
         label = "[cache]" if from_cache else "[API]  "
@@ -157,16 +192,23 @@ def fetch_contacts(
         else:
             print("ok")
 
-        people = data.get("people") or data.get("contacts") or []
-        if not people:
+        stubs = data.get("people") or data.get("contacts") or []
+        if not stubs:
             print(f"  no results at page {page}, stopping")
             break
 
-        fresh = [p for p in people if p.get("id") not in seen_ids]
-        for p in fresh:
-            seen_ids.add(p.get("id", ""))
+        # Enrich candidates that have an email to get full contact details.
+        # Enrichment results are disk-cached so credits are only spent once.
+        people = []
+        candidates = [s for s in stubs if s.get("has_email") and s.get("id") not in seen_ids]
+        print(f"  enriching {len(candidates)} contacts with verified email…", flush=True)
+        for stub in candidates:
+            enriched = _enrich_person(stub["id"], headers)
+            if enriched and enriched.get("email"):
+                seen_ids.add(stub["id"])
+                people.append(enriched)
 
-        contacts, companies = _extract(fresh)
+        contacts, companies = _extract(people)
         all_contacts.extend(contacts)
         for cid, co in companies.items():
             all_companies.setdefault(cid, co)

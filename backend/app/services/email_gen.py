@@ -7,9 +7,9 @@ import json
 
 from openai import OpenAI
 
-import config
-from cache_store import cached_call, resume_hash
-from models import Company, CompanyResearch, Contact, EmailDraft
+from app import config
+from app.core.cache import cached_call, resume_hash
+from app.models.domain import Company, CompanyResearch, Contact, EmailDraft
 
 ROLE_PATTERNS: dict[str, list[str]] = {
     "CEO": [

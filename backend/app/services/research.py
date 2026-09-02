@@ -9,9 +9,9 @@ import requests
 from bs4 import BeautifulSoup
 from openai import OpenAI
 
-import config
-from cache_store import cached_call
-from models import Company, CompanyResearch
+from app import config
+from app.core.cache import cached_call
+from app.models.domain import Company, CompanyResearch
 
 
 def _scrape_homepage(domain: str) -> str:
