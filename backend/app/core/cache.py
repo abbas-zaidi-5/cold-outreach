@@ -2,14 +2,14 @@
 Transparent disk cache for all external API calls.
 
 Every function that hits Apollo or OpenAI goes through here.
-Cache misses in --offline mode raise CacheMissError instead of calling the API.
+Cache misses in offline mode raise CacheMissError instead of calling the API.
 """
 import hashlib
 import json
 from pathlib import Path
 from typing import Any, Callable
 
-import config
+from app import config
 
 
 class CacheMissError(RuntimeError):
@@ -63,7 +63,6 @@ def cached_call(
 
 def apollo_page_key(body: dict, page: int) -> str:
     """Stable cache key for an Apollo search page."""
-    # Hash the search params (minus page number) so different filters get separate caches
     params = {k: v for k, v in body.items() if k != "page"}
     return f"p{page:03d}_{_key_hash(params)}"
 

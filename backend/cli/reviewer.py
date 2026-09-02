@@ -9,7 +9,7 @@ from rich.prompt import Prompt
 from rich.table import Table
 from rich.text import Text
 
-from models import EmailDraft
+from app.models.domain import EmailDraft
 
 console = Console()
 
@@ -65,7 +65,6 @@ def review_draft(draft: EmailDraft, index: int, total: int) -> str:
 
         elif choice == "e":
             status = _edit_inline(draft)
-            # Re-display the updated draft before confirming
             updated = Text()
             updated.append("Subject: ", style="bold green")
             updated.append(draft.subject + "\n\n", style="green")
@@ -107,7 +106,6 @@ def _edit_inline(draft: EmailDraft) -> str:
         if line.strip().upper() == "END":
             break
         if line == "" and not lines:
-            # User pressed Enter immediately — keep original body
             break
         lines.append(line)
 

@@ -1,21 +1,20 @@
 """
 Email sender — two modes:
-  preview (default): prints to terminal + saves approved drafts to output/
-  --send: dispatches via SendGrid (requires SENDGRID_API_KEY, FROM_EMAIL, FROM_NAME)
+  preview (default): saves approved drafts to output/
+  send: dispatches via SendGrid (requires SENDGRID_API_KEY, FROM_EMAIL, FROM_NAME)
 """
 import json
 from datetime import datetime
-from pathlib import Path
 
 from rich.console import Console
 
-import config
-from models import EmailDraft
+from app import config
+from app.models.domain import EmailDraft
 
 console = Console()
 
 
-def save_output(drafts: list[EmailDraft]) -> Path:
+def save_output(drafts: list[EmailDraft]) -> object:
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     out = config.OUTPUT_DIR / f"emails_{ts}.json"

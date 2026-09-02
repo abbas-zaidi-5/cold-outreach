@@ -4,19 +4,19 @@ Cold outreach pipeline
   Apollo → Company research → Personalized email → Interactive review → Send
 
 Quick start — fixture data, skip LLM research (truly zero API credits):
-  python main.py --fixture --skip-research --resume ~/Documents/resume.pdf
+  python -m cli.main --fixture --skip-research --resume ~/Documents/resume.pdf
 
 First full run — populate all caches (Apollo + research + emails):
-  python main.py --fixture --resume ~/Documents/resume.pdf
+  python -m cli.main --fixture --resume ~/Documents/resume.pdf
 
 All subsequent runs — replay entirely from cache:
-  python main.py --fixture --resume ~/Documents/resume.pdf --offline
+  python -m cli.main --fixture --resume ~/Documents/resume.pdf --offline
 
 First real Apollo run — fetches live contacts, caches everything:
-  python main.py --resume ~/Documents/resume.pdf --max-pages 1
+  python -m cli.main --resume ~/Documents/resume.pdf --max-pages 1
 
 Send approved emails via SendGrid:
-  python main.py --resume ~/Documents/resume.pdf --offline --send
+  python -m cli.main --resume ~/Documents/resume.pdf --offline --send
 """
 import argparse
 import sys
@@ -24,15 +24,15 @@ import sys
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-import cache_store
-import config
-from apollo_client import fetch_contacts
-from email_generator import generate_email
-from models import Company, CompanyResearch
-from research import research_company
-from resume_parser import parse_resume
-from reviewer import review_draft
-from sender import save_output, send_via_sendgrid
+from app import config
+from app.core import cache as cache_store
+from app.core.resume import parse_resume
+from app.models.domain import Company, CompanyResearch
+from app.services.apollo import fetch_contacts
+from app.services.email_gen import generate_email
+from app.services.research import research_company
+from app.services.sender import save_output, send_via_sendgrid
+from cli.reviewer import review_draft
 
 console = Console()
 
@@ -44,13 +44,11 @@ def parse_args() -> argparse.Namespace:
         epilog=__doc__,
     )
 
-    # Input
     p.add_argument("--resume", default="~/Documents/resume.pdf",
                    help="Path to your resume (PDF or .txt). Default: ~/Documents/resume.pdf")
     p.add_argument("--fixture", action="store_true",
                    help="Use bundled sample Apollo data (no Apollo API call)")
 
-    # Apollo filters (ignored when --fixture)
     p.add_argument("--max-pages", type=int, default=1,
                    help="Apollo pages to fetch (100 contacts/page). Default: 1")
     p.add_argument("--titles", nargs="+", help="Job titles to target (overrides built-in list)")
@@ -61,17 +59,14 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--employee-ranges", nargs="+", default=["51_200", "201_500"],
                    help="Employee count buckets. Default: 51_200 201_500")
 
-    # Research
     p.add_argument("--no-scrape", action="store_true",
                    help="Skip homepage scraping (faster, less context for LLM)")
     p.add_argument("--skip-research", action="store_true",
                    help="Skip company research entirely (uses Apollo description only)")
 
-    # Cache / credit control
     p.add_argument("--offline", action="store_true",
                    help="Cache-only mode: fail loudly on any API cache miss")
 
-    # Sending
     p.add_argument("--send", action="store_true",
                    help="Send approved emails via SendGrid (default: preview only)")
 

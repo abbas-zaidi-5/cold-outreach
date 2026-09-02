@@ -1,0 +1,300 @@
+{
+  "pagination": {
+    "page": 1,
+    "per_page": 25,
+    "total_entries": 10,
+    "total_pages": 1
+  },
+  "people": [
+    {
+      "id": "fixture_001",
+      "first_name": "Sarah",
+      "last_name": "Chen",
+      "title": "CEO & Co-Founder",
+      "email": "sarah.chen@stacklane.io",
+      "linkedin_url": "https://linkedin.com/in/sarah-chen-stacklane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States",
+      "organization_name": "StackLane",
+      "organization": {
+        "id": "fixture_co_001",
+        "name": "StackLane",
+        "primary_domain": "stacklane.io",
+        "industry": "software",
+        "estimated_num_employees": 85,
+        "short_description": "StackLane helps mid-market engineering teams ship software faster through automated CI/CD pipelines and deployment analytics. Backed by Sequoia, Series A.",
+        "linkedin_url": "https://linkedin.com/company/stacklane",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "Kubernetes"},
+          {"name": "PostgreSQL"},
+          {"name": "React"},
+          {"name": "AWS"},
+          {"name": "Terraform"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_002",
+      "first_name": "Marcus",
+      "last_name": "Reyes",
+      "title": "CTO",
+      "email": "mreyes@stacklane.io",
+      "linkedin_url": "https://linkedin.com/in/marcus-reyes",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States",
+      "organization_name": "StackLane",
+      "organization": {
+        "id": "fixture_co_001",
+        "name": "StackLane",
+        "primary_domain": "stacklane.io",
+        "industry": "software",
+        "estimated_num_employees": 85,
+        "short_description": "StackLane helps mid-market engineering teams ship software faster through automated CI/CD pipelines and deployment analytics. Backed by Sequoia, Series A.",
+        "linkedin_url": "https://linkedin.com/company/stacklane",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "Kubernetes"},
+          {"name": "PostgreSQL"},
+          {"name": "React"},
+          {"name": "AWS"},
+          {"name": "Terraform"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_003",
+      "first_name": "Priya",
+      "last_name": "Nair",
+      "title": "Head of People & Talent",
+      "email": "priya@stacklane.io",
+      "linkedin_url": "https://linkedin.com/in/priya-nair-hr",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States",
+      "organization_name": "StackLane",
+      "organization": {
+        "id": "fixture_co_001",
+        "name": "StackLane",
+        "primary_domain": "stacklane.io",
+        "industry": "software",
+        "estimated_num_employees": 85,
+        "short_description": "StackLane helps mid-market engineering teams ship software faster through automated CI/CD pipelines and deployment analytics. Backed by Sequoia, Series A.",
+        "linkedin_url": "https://linkedin.com/company/stacklane",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "Kubernetes"},
+          {"name": "PostgreSQL"},
+          {"name": "React"},
+          {"name": "AWS"},
+          {"name": "Terraform"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_004",
+      "first_name": "James",
+      "last_name": "Whitfield",
+      "title": "Chief Executive Officer",
+      "email": "james@freightflow.com",
+      "linkedin_url": "https://linkedin.com/in/james-whitfield-ff",
+      "city": "Austin",
+      "state": "Texas",
+      "country": "United States",
+      "organization_name": "FreightFlow",
+      "organization": {
+        "id": "fixture_co_002",
+        "name": "FreightFlow",
+        "primary_domain": "freightflow.com",
+        "industry": "logistics and supply chain",
+        "estimated_num_employees": 210,
+        "short_description": "FreightFlow is a real-time freight visibility platform that gives shippers and brokers live tracking, predictive ETAs, and automated exception management across 500+ carrier integrations.",
+        "linkedin_url": "https://linkedin.com/company/freightflow",
+        "technologies": [
+          {"name": "Node.js"},
+          {"name": "TypeScript"},
+          {"name": "MongoDB"},
+          {"name": "Kafka"},
+          {"name": "Google Cloud Platform"},
+          {"name": "Redis"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_005",
+      "first_name": "Elena",
+      "last_name": "Sorokina",
+      "title": "VP of Engineering",
+      "email": "esorokina@freightflow.com",
+      "linkedin_url": "https://linkedin.com/in/elena-sorokina",
+      "city": "Austin",
+      "state": "Texas",
+      "country": "United States",
+      "organization_name": "FreightFlow",
+      "organization": {
+        "id": "fixture_co_002",
+        "name": "FreightFlow",
+        "primary_domain": "freightflow.com",
+        "industry": "logistics and supply chain",
+        "estimated_num_employees": 210,
+        "short_description": "FreightFlow is a real-time freight visibility platform that gives shippers and brokers live tracking, predictive ETAs, and automated exception management across 500+ carrier integrations.",
+        "linkedin_url": "https://linkedin.com/company/freightflow",
+        "technologies": [
+          {"name": "Node.js"},
+          {"name": "TypeScript"},
+          {"name": "MongoDB"},
+          {"name": "Kafka"},
+          {"name": "Google Cloud Platform"},
+          {"name": "Redis"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_006",
+      "first_name": "Dani",
+      "last_name": "Okafor",
+      "title": "Technical Recruiter",
+      "email": "dani.okafor@freightflow.com",
+      "linkedin_url": "https://linkedin.com/in/dani-okafor",
+      "city": "Austin",
+      "state": "Texas",
+      "country": "United States",
+      "organization_name": "FreightFlow",
+      "organization": {
+        "id": "fixture_co_002",
+        "name": "FreightFlow",
+        "primary_domain": "freightflow.com",
+        "industry": "logistics and supply chain",
+        "estimated_num_employees": 210,
+        "short_description": "FreightFlow is a real-time freight visibility platform that gives shippers and brokers live tracking, predictive ETAs, and automated exception management across 500+ carrier integrations.",
+        "linkedin_url": "https://linkedin.com/company/freightflow",
+        "technologies": [
+          {"name": "Node.js"},
+          {"name": "TypeScript"},
+          {"name": "MongoDB"},
+          {"name": "Kafka"},
+          {"name": "Google Cloud Platform"},
+          {"name": "Redis"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_007",
+      "first_name": "Tom",
+      "last_name": "Alvarez",
+      "title": "Founder & CEO",
+      "email": "tom@medivault.health",
+      "linkedin_url": "https://linkedin.com/in/tom-alvarez-medivault",
+      "city": "Boston",
+      "state": "Massachusetts",
+      "country": "United States",
+      "organization_name": "MediVault",
+      "organization": {
+        "id": "fixture_co_003",
+        "name": "MediVault",
+        "primary_domain": "medivault.health",
+        "industry": "health technology",
+        "estimated_num_employees": 120,
+        "short_description": "MediVault provides HIPAA-compliant health data infrastructure for independent medical practices — secure EHR integrations, automated billing, and patient communication tools in one platform.",
+        "linkedin_url": "https://linkedin.com/company/medivault",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "Django"},
+          {"name": "PostgreSQL"},
+          {"name": "AWS"},
+          {"name": "React"},
+          {"name": "Docker"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_008",
+      "first_name": "Aisha",
+      "last_name": "Kamara",
+      "title": "Chief Technology Officer",
+      "email": "akamara@medivault.health",
+      "linkedin_url": "https://linkedin.com/in/aisha-kamara",
+      "city": "Boston",
+      "state": "Massachusetts",
+      "country": "United States",
+      "organization_name": "MediVault",
+      "organization": {
+        "id": "fixture_co_003",
+        "name": "MediVault",
+        "primary_domain": "medivault.health",
+        "industry": "health technology",
+        "estimated_num_employees": 120,
+        "short_description": "MediVault provides HIPAA-compliant health data infrastructure for independent medical practices — secure EHR integrations, automated billing, and patient communication tools in one platform.",
+        "linkedin_url": "https://linkedin.com/company/medivault",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "Django"},
+          {"name": "PostgreSQL"},
+          {"name": "AWS"},
+          {"name": "React"},
+          {"name": "Docker"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_009",
+      "first_name": "Ryan",
+      "last_name": "Park",
+      "title": "HR Director",
+      "email": "ryan.park@medivault.health",
+      "linkedin_url": "https://linkedin.com/in/ryan-park-hr",
+      "city": "Boston",
+      "state": "Massachusetts",
+      "country": "United States",
+      "organization_name": "MediVault",
+      "organization": {
+        "id": "fixture_co_003",
+        "name": "MediVault",
+        "primary_domain": "medivault.health",
+        "industry": "health technology",
+        "estimated_num_employees": 120,
+        "short_description": "MediVault provides HIPAA-compliant health data infrastructure for independent medical practices — secure EHR integrations, automated billing, and patient communication tools in one platform.",
+        "linkedin_url": "https://linkedin.com/company/medivault",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "Django"},
+          {"name": "PostgreSQL"},
+          {"name": "AWS"},
+          {"name": "React"},
+          {"name": "Docker"}
+        ]
+      }
+    },
+    {
+      "id": "fixture_010",
+      "first_name": "Natalie",
+      "last_name": "Brooks",
+      "title": "Co-Founder & President",
+      "email": "natalie@buildwise.ai",
+      "linkedin_url": "https://linkedin.com/in/natalie-brooks-bw",
+      "city": "New York",
+      "state": "New York",
+      "country": "United States",
+      "organization_name": "BuildWise AI",
+      "organization": {
+        "id": "fixture_co_004",
+        "name": "BuildWise AI",
+        "primary_domain": "buildwise.ai",
+        "industry": "construction technology",
+        "estimated_num_employees": 65,
+        "short_description": "BuildWise AI applies machine learning to construction project management — predicting cost overruns, flagging schedule risks, and automating subcontractor bid analysis for general contractors.",
+        "linkedin_url": "https://linkedin.com/company/buildwise-ai",
+        "technologies": [
+          {"name": "Python"},
+          {"name": "FastAPI"},
+          {"name": "PyTorch"},
+          {"name": "PostgreSQL"},
+          {"name": "AWS"},
+          {"name": "Next.js"}
+        ]
+      }
+    }
+  ]
+}
